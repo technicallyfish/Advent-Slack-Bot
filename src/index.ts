@@ -58,10 +58,15 @@ app.command('/calc', async ({ command, ack, respond }) => {
 
     const [request, string_a, string_b] = command.text.trim().split(/\s+/);
     const operator = request?.toLowerCase();
+    var basic;
+
+    if (string_a?.length === 1 || string_b?.length === 1) {
+        basic = true;
+    } 
     
-    if (operator === 'add') {
+    if (basic === true) {
         await respond('Do it yourself that\'s basic addition.');
-    } else if (operator === 'pls add') {
+    } else if (operator === 'add') {
         const a = Number(string_a);
         const b = Number(string_b);
 
